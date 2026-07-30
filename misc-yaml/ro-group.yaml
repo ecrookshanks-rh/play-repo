@@ -1,0 +1,18 @@
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: app_ocp_qa_ro
+
+---
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: ocp_qa_ro_cluster_reader
+subjects:
+  - kind: Group
+    apiGroup: rbac.authorization.k8s.io
+    name: app_ocp_qa_ro
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-reader

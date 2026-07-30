@@ -1,0 +1,124 @@
+
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: app_ocp_qa_cell_project
+ 
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: ocp_qa_cell_project_edit_ipaas
+  namespace: ipaas-postgres
+subjects:
+  - kind: Group
+    apiGroup: rbac.authorization.k8s.io
+    name: app_ocp_qa_cell_project
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: ocp_qa_cell_project_edit_ies
+  namespace: ies
+subjects:
+  - kind: Group
+    apiGroup: rbac.authorization.k8s.io
+    name: app_ocp_qa_cell_project
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: ocp_qa_cell_project_edit_mwr
+  namespace: mwr
+subjects:
+  - kind: Group
+    apiGroup: rbac.authorization.k8s.io
+    name: app_ocp_qa_cell_project
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: ocp_qa_cell_project_edit_rosefinch
+  namespace: rosefinch
+subjects:
+  - kind: Group
+    apiGroup: rbac.authorization.k8s.io
+    name: app_ocp_qa_cell_project
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: ocp_qa_cell_project_edit_spc
+  namespace: spc
+subjects:
+  - kind: Group
+    apiGroup: rbac.authorization.k8s.io
+    name: app_ocp_qa_cell_project
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: ocp_qa_cell_project_edit_tomsite
+  namespace: tomsite
+subjects:
+  - kind: Group
+    apiGroup: rbac.authorization.k8s.io
+    name: app_ocp_qa_cell_project
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: tools
+  name: pod-exec
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
+
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: ocp_qa_cell_project_pod_exec_tools
+  namespace: tools
+subjects:
+  - kind: Group
+    apiGroup: rbac.authorization.k8s.io
+    name: app_ocp_qa_cell_project
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: pod-exec

@@ -155,3 +155,57 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
 
 ```
+### UAT
+
+MGMT:
+https://console-openshift-console.apps.mgmt-ocp.mfg.fordenergy.com/
+
+UAT:
+https://console-openshift-console.apps.uat-ocp.mfg.fordenergy.com/
+
+
+Here's our temporary users w/cluster-admin:
+
+ecole
+jfoster
+bszeti
+ecrookshanks
+smysore
+
+Pass: R3dh4tt3mp
+
+# MGMT Cluster
+10.30.7.100     api.mgmt-ocp.mfg.fordenergy.com
+10.30.7.100     api-int.mgmt-ocp.mfg.fordenergy.com
+10.30.7.101     console-openshift-console.apps.mgmt-ocp.mfg.fordenergy.com
+10.30.7.101     oauth-openshift.apps.mgmt-ocp.mfg.fordenergy.com
+10.30.7.101     openshift-gitops-server-openshift-gitops.apps.mgmt-ocp.mfg.fordenergy.com
+
+# UAT CLUSTER
+10.30.1.100     api.uat-ocp.mfg.fordenergy.com
+10.30.1.100     api-int.uat-ocp.mfg.fordenergy.com
+10.30.1.101     console-openshift-console.apps.uat-ocp.mfg.fordenergy.com
+10.30.1.101     oauth-openshift.apps.uat-ocp.mfg.fordenergy.com
+
+# From the OpenShift web terminal (or CLI)
+oc exec -it tom-site-mysql-primary-0 -- /bin/bash
+
+#$> mysql -u root -p
+
+QA:
+
+mysql:  root    p:  8F7sw3nC9L57
+
+UAT:
+kPyQ0anDLhT2Pe0n
+
+
+Then:
+mysql> use alm_origin;
+
+msql> DESCRIBE alm_origin.maintain_work_order_child;
+
+# Will create an output for the specified table
+
+Path in repo:  configuration_management/maintenance/uat
+               configuration_management/maintenance/qa

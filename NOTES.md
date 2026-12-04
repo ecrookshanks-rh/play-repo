@@ -192,12 +192,6 @@ oc exec -it tom-site-mysql-primary-0 -- /bin/bash
 
 #$> mysql -u root -p
 
-QA:
-
-mysql:  root    p:  8F7sw3nC9L57
-
-UAT:
-kPyQ0anDLhT2Pe0n
 
 
 Then:
